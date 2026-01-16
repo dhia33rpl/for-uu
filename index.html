@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You 💙</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Poppins', sans-serif;
+}
+
+body{
+  min-height:100vh;
+  background: linear-gradient(135deg,#cfe9ff,#eaf6ff,#b7dcff);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ===== SCREEN UMUM ===== */
+.screen{
+  display:none;
+  width:100%;
+  height:100%;
+  position:absolute;
+  top:0;
+  left:0;
+  justify-content:center;
+  align-items:center;
+}
+
+.active{
+  display:flex;
+}
+
+/* ===== GATE ===== */
+.gate-card{
+  background:rgba(255,255,255,0.85);
+  backdrop-filter:blur(12px);
+  padding:40px 30px;
+  border-radius:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,80,180,0.25);
+  animation:fadeUp 1s ease;
+}
+
+.gate-card h1{
+  font-size:2rem;
+  color:#1e4fd8;
+  margin-bottom:10px;
+}
+
+.gate-card p{
+  color:#555;
+  margin-bottom:25px;
+}
+
+.btn-group{
+  display:flex;
+  gap:15px;
+  justify-content:center;
+}
+
+.btn{
+  padding:12px 28px;
+  border:none;
+  border-radius:30px;
+  font-size:0.95rem;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.btn-yes{
+  background:linear-gradient(135deg,#4facfe,#00c6ff);
+  color:white;
+  box-shadow:0 10px 20px rgba(0,150,255,0.4);
+}
+
+.btn-yes:hover{
+  transform:translateY(-3px);
+}
+
+.btn-no{
+  background:#eee;
+  color:#555;
+}
+
+.btn-no:hover{
+  background:#ffb3b3;
+  color:#900;
+}
+
+/* ===== NO SCREEN ===== */
+.no-card{
+  background:white;
+  padding:35px;
+  border-radius:20px;
+  text-align:center;
+  animation:shake 0.6s;
+}
+
+.no-card h2{
+  color:#ff4d4d;
+}
+
+.no-card p{
+  margin-top:10px;
+  color:#555;
+}
+
+/* ===== MAIN CONTENT ===== */
+.main-card{
+  background:rgba(255,255,255,0.9);
+  backdrop-filter:blur(12px);
+  padding:45px 35px;
+  border-radius:30px;
+  max-width:430px;
+  width:90%;
+  text-align:center;
+  box-shadow:0 25px 50px rgba(0,80,180,0.3);
+  animation:fadeUp 1.2s ease;
+}
+
+.main-card h1{
+  font-size:2.2rem;
+  color:#1e4fd8;
+}
+
+.main-card h2{
+  font-size:1.2rem;
+  color:#4f7cff;
+  margin-bottom:15px;
+}
+
+.emoji{
+  font-size:3.8rem;
+  margin:15px 0;
+  animation:float 3s ease-in-out infinite;
+}
+
+.message{
+  font-size:0.95rem;
+  color:#444;
+  line-height:1.7;
+  margin-top:10px;
+}
+
+.signature{
+  margin-top:20px;
+  font-size:0.85rem;
+  color:#666;
+}
+
+/* ===== ANIMASI ===== */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes float{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-12px);}
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-5px);}
+  50%{transform:translateX(5px);}
+  75%{transform:translateX(-5px);}
+  100%{transform:translateX(0);}
+}
+
+/* ===== CONFETTI ===== */
+.confetti{
+  position:absolute;
+  width:10px;
+  height:10px;
+  opacity:0.8;
+  animation:fall linear infinite;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-100px) rotate(0deg);}
+  100%{transform:translateY(100vh) rotate(360deg);}
+}
+
+/* ===== HEART ===== */
+.heart{
+  position:absolute;
+  font-size:18px;
+  animation:heartFloat 5s linear infinite;
+  color:#6aa9ff;
+}
+
+@keyframes heartFloat{
+  0%{transform:translateY(0); opacity:1;}
+  100%{transform:translateY(-100vh); opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== GATE ===== -->
+<div class="screen active" id="gate">
+  <div class="gate-card">
+    <h1>Aku sayang kamu 💙</h1>
+    <p>Jawab jujur ya…</p>
+    <div class="btn-group">
+      <button class="btn btn-yes" onclick="goYes()">YES</button>
+      <button class="btn btn-no" onclick="goNo()">NO</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== NO ===== -->
+<div class="screen" id="noScreen">
+  <div class="no-card">
+    <h2>Yah 😢</h2>
+    <p>Kalau jawab NO, kamu tidak bisa masuk.</p>
+  </div>
+</div>
+
+<!-- ===== MAIN ===== -->
+<div class="screen" id="main">
+  <div class="main-card">
+    <h1>I'm Sorry 💙</h1>
+    <h2>Dari hati yang tulus</h2>
+
+    <div class="emoji">💌</div>
+
+    <p class="message">
+      Aku minta maaf kalau selama ini ada kata atau sikapku  
+      yang bikin kamu kecewa, capek, atau sedih.  
+      Aku masih belajar jadi pribadi yang lebih baik.  
+      Terima kasih karena masih bertahan dan memilih untuk masuk ke sini 🤍
+    </p>
+
+    <div class="signature">
+      — Dengan penuh rasa sayang
+    </div>
+  </div>
+</div>
+
+<script>
+function goYes(){
+  document.getElementById("gate").classList.remove("active");
+  document.getElementById("main").classList.add("active");
+  createConfetti();
+  createHearts();
+}
+
+function goNo(){
+  document.getElementById("gate").classList.remove("active");
+  document.getElementById("noScreen").classList.add("active");
+}
+
+function createConfetti(){
+  for(let i=0;i<40;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.background=Math.random()>0.5?"#4facfe":"#a6d8ff";
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+  }
+}
+
+function createHearts(){
+  setInterval(()=>{
+    const h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="💙";
+    h.style.left=Math.random()*100+"vw";
+    h.style.animationDuration=(Math.random()*3+4)+"s";
+    document.body.appendChild(h);
+
+    setTimeout(()=>h.remove(),5000);
+  },400);
+}
+</script>
+
+</body>
+</html>
